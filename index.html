@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>to do list</h1>
+    <input type="text" id="taskInput" min="8" required>
+    <button id="addBtn">add items</button>
+    <select id ="filterSelect">
+        <option value="all">All</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+    </select>
+    <section id="taskList"></section>  
+    <br><br>
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const filterSelect = document.getElementById("filterSelect");
+        const taskList = document.getElementById("taskList");
+        let tasks = [] ;
+        addBtn.addEventListener("click", function (){
+            let taskText = taskInput.value.trim();
+            if(taskText ==="" || taskText.length <3) {
+                alert("please enter atleast 3 characters");
+                return;
+            }
+            const newTask = {
+                text: taskText,
+                completed : false
+            };
+            tasks.push(newTask);
+            renderText();
+            taskInput.value = "" ;
+            taskInput.focus;
+        });
+        function renderText() {
+            taskList.innerHTML = "";
+            let filter =filterSelect.value;
+            let filteredTask = tasks.filter(task =>{
+                if(filter ==="completed"){
+                return task.completed;
+                }
+                if(filter ==="pending"){
+                    return !task.completed;
+                }
+                return true;
+            });
+            filteredTask.forEach(task => {
+                const taskDiv = document.createElement("div");
+                taskDiv . className = "task-item" + (task.completed ? "completed" : "" );
+                const checkbox = document.createElement("input  ");
+                checkbox.type ="checkbox";
+                checkbox.checked = tasks.completed;
+                checkbox.addEventListener("change", function () {
+                    task.completed = checkbox.checked;
+                    renderText;
+                });
+                const text =document.createElement("text");
+                text.textContent = task.text;
+                taskDiv.appendChild(checkbox);
+                taskDiv.appendChild(text);
+                taskList.appendChild(taskDiv);
+            });
+            filterSelect.addEventListener("change", renderText);
+        }
+    </script>
+</body>
+</html>
